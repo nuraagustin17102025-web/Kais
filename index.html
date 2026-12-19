@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kais Tersayang, Aku Sayang dan Bangga Sama Kamu</title>
+    <!-- Memuat Tailwind CSS untuk styling responsif dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Fonts: Plus Jakarta Sans untuk tipografi yang bersih & hangat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Memuat Canvas Confetti untuk efek konfeti lembut biru & emas -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // Konfigurasi palet warna biru navy gelap, biru langit lembut, dan emas lembut
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#0a1128',
+                            900: '#0f1c3f',
+                            800: '#162447',
+                            700: '#1f3261',
+                        },
+                        skysoft: {
+                            DEFAULT: '#64b5f6',
+                            bright: '#38bdf8',
+                        },
+                        goldsoft: {
+                            DEFAULT: '#f5c84c',
+                            bright: '#fbbf24',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Gradasi biru navy gelap yang hangat dan menenangkan */
+        html, body {
+            background: linear-gradient(145deg, #0a1128 0%, #0f1c3f 50%, #162447 100%);
+            background-attachment: fixed;
+            color: #f1f5f9;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Canvas partikel bintang / cahaya lembut di latar belakang */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Efek kartu kaca (glassmorphism) yang halus dan hangat */
+        .glass-card {
+            background: rgba(15, 28, 63, 0.62);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(100, 181, 246, 0.18);
+            box-shadow: 0 14px 36px -16px rgba(4, 9, 24, 0.8);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(100, 181, 246, 0.35);
+            box-shadow: 0 20px 42px -18px rgba(4, 9, 24, 0.92);
+        }
+
+        /* Animasi halus saat pesan penyemangat berganti */
+        .message-animate {
+            animation: fadeUpSoft 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeUpSoft {
+            0% {
+                opacity: 0;
+                transform: translateY(8px) scale(0.985);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Custom checkbox yang nyaman diklik maupun disentuh di mobile */
+        .reset-checkbox input:checked + div {
+            background: linear-gradient(135deg, #38bdf8, #64b5f6);
+            border-color: #38bdf8;
+        }
+        .reset-checkbox input:checked + div svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .reset-checkbox input:checked ~ span {
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen relative selection:bg-skysoft-bright/30 selection:text-white">
+
+    <!-- Latar belakang animasi partikel bintang / cahaya lembut -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Cahaya ambient lembut di sudut layar -->
+    <div class="fixed top-[-12%] left-[-12%] w-[55vw] h-[55vw] rounded-full bg-skysoft-bright/10 blur-[130px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-12%] right-[-12%] w-[50vw] h-[50vw] rounded-full bg-goldsoft/10 blur-[130px] pointer-events-none z-0"></div>
+
+    <!-- Kontainer Utama -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16 flex flex-col gap-8 sm:gap-10">
+
+        <!-- 1. Hero Section -->
+        <header class="text-center flex flex-col items-center gap-5 pt-4">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-800/85 border border-goldsoft/35 text-goldsoft text-xs sm:text-sm font-semibold tracking-wide shadow-md animate-float">
+                <span class="w-1.5 h-1.5 rounded-full bg-goldsoft-bright"></span>
+                <span>Untuk Kais Tersayang</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+                Hai, Kais. Kamu Sudah <span class="text-transparent bg-clip-text bg-gradient-to-r from-skysoft via-skysoft-bright to-goldsoft">Berjuang Hebat</span>
+            </h1>
+
+            <p class="max-w-2xl text-sm sm:text-lg text-slate-300 leading-relaxed font-normal px-1">
+                Kalah di lomba dan merasa tim belum pernah menang memang bikin capek dan kecewa. Tidak apa-apa kalau sekarang ingin istirahat sebentar—usahamu tetap sangat berarti.
+            </p>
+        </header>
+
+        <!-- 2. Kartu Pesan Utama (Validation Card) -->
+        <section aria-label="Pesan Validasi Utama" class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+            <!-- Aksen garis gradien tipis di bagian atas kartu -->
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-goldsoft to-transparent opacity-70"></div>
+
+            <div class="flex flex-col sm:flex-row gap-4 sm:gap-5 items-start">
+                <div class="w-12 h-12 rounded-2xl bg-skysoft/15 border border-skysoft/30 flex items-center justify-center text-2xl shrink-0">
+                    💙
+                </div>
+                <div class="space-y-3">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-skysoft to-goldsoft">
+                        Aku sayang dan bangga sama kamu
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        Wajar banget kalau sekarang rasanya berat, Kais. Dalam permainan tim seperti Mobile Legends, hasil akhir lomba dipengaruhi banyak hal di luar kendali satu orang—mulai dari <span class="text-skysoft font-medium">chemistry</span> antar pemain, komunikasi di momen krusial, strategi lawan, sampai keberuntungan di hari pertandingan.
+                    </p>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        Kalah di kompetisi hari ini <span class="text-goldsoft font-semibold">tidak pernah menghapus usaha, waktu latihan, dan kerja keras</span> yang sudah kamu berikan. Aku selalu bangga melihatmu berani tampil dan berjuang sampai akhir.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Tombol & Generator Pesan Penyemangat Acak -->
+        <section aria-label="Generator Pesan Penyemangat" class="glass-card rounded-3xl p-6 sm:p-8 text-center flex flex-col items-center gap-5 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-skysoft-bright to-transparent opacity-60"></div>
+
+            <div class="space-y-1">
+                <h2 class="text-xl sm:text-2xl font-bold text-white">Ambil Semangat Baru</h2>
+                <p class="text-xs sm:text-sm text-slate-400">Setiap kali pikiran mulai berat, klik tombol di bawah ini ya.</p>
+            </div>
+
+            <!-- Area Kotak Kutipan -->
+            <div class="w-full min-h-[120px] sm:min-h-[130px] flex items-center justify-center px-5 py-6 rounded-2xl bg-navy-950/70 border border-navy-700/80">
+                <p id="quote-display" class="text-sm sm:text-lg font-medium text-skysoft leading-relaxed italic">
+                    "Tekan tombol di bawah untuk mengambil pesan penyemangat baru yang tenang dan hangat."
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center gap-3 w-full sm:w-auto">
+                <button id="inspire-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-skysoft-bright to-skysoft text-navy-950 font-bold text-sm sm:text-base shadow-[0_8px_24px_rgba(56,189,248,0.3)] hover:shadow-[0_10px_30px_rgba(56,189,248,0.45)] active:scale-95 transition-all duration-200 cursor-pointer">
+                    <span>Ambil Semangat Baru</span>
+                    <span aria-hidden="true">✨</span>
+                </button>
+                <span id="quote-counter" class="text-xs text-slate-400">
+                    Pesan dibaca: <strong class="text-goldsoft">0</strong> kali
+                </span>
+            </div>
+        </section>
+
+        <!-- 4. Checklist Interaktif "Istirahat & Reset Pikiran" -->
+        <section aria-label="Checklist Istirahat dan Reset Pikiran" class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col gap-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">Istirahat & Reset Pikiran</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Lakukan pelan-pelan satu per satu untuk menenangkan diri.</p>
+                </div>
+                <span id="progress-text" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-navy-950/80 text-skysoft border border-skysoft/30">
+                    0 / 5 Selesai
+                </span>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2.5 bg-navy-950/80 rounded-full overflow-hidden border border-navy-700/70">
+                <div id="progress-bar" class="h-full w-0 bg-gradient-to-r from-skysoft-bright via-skysoft to-goldsoft rounded-full transition-all duration-500 ease-out"></div>
+            </div>
+
+            <!-- Daftar Langkah -->
+            <div class="flex flex-col gap-3 pt-1">
+                <label class="reset-checkbox flex items-center gap-4 p-4 rounded-2xl bg-navy-950/55 border border-navy-700/70 hover:border-skysoft/40 cursor-pointer transition-colors">
+                    <input type="checkbox" class="sr-only step-check">
+                    <div class="w-6 h-6 rounded-lg border-2 border-slate-500 flex items-center justify-center shrink-0 transition-all duration-200">
+                        <svg class="w-3.5 h-3.5 text-navy-950 opacity-0 scale-50 transition-all duration-200" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <span class="text-sm sm:text-base font-medium text-slate-200 transition-colors">Tarik napas dalam-dalam</span>
+                </label>
+
+                <label class="reset-checkbox flex items-center gap-4 p-4 rounded-2xl bg-navy-950/55 border border-navy-700/70 hover:border-skysoft/40 cursor-pointer transition-colors">
+                    <input type="checkbox" class="sr-only step-check">
+                    <div class="w-6 h-6 rounded-lg border-2 border-slate-500 flex items-center justify-center shrink-0 transition-all duration-200">
+                        <svg class="w-3.5 h-3.5 text-navy-950 opacity-0 scale-50 transition-all duration-200" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <span class="text-sm sm:text-base font-medium text-slate-200 transition-colors">Minum air putih</span>
+                </label>
+
+                <label class="reset-checkbox flex items-center gap-4 p-4 rounded-2xl bg-navy-950/55 border border-navy-700/70 hover:border-skysoft/40 cursor-pointer transition-colors">
+                    <input type="checkbox" class="sr-only step-check">
+                    <div class="w-6 h-6 rounded-lg border-2 border-slate-500 flex items-center justify-center shrink-0 transition-all duration-200">
+                        <svg class="w-3.5 h-3.5 text-navy-950 opacity-0 scale-50 transition-all duration-200" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <span class="text-sm sm:text-base font-medium text-slate-200 transition-colors">Jauhkan layar sebentar</span>
+                </label>
+
+                <label class="reset-checkbox flex items-center gap-4 p-4 rounded-2xl bg-navy-950/55 border border-navy-700/70 hover:border-skysoft/40 cursor-pointer transition-colors">
+                    <input type="checkbox" class="sr-only step-check">
+                    <div class="w-6 h-6 rounded-lg border-2 border-slate-500 flex items-center justify-center shrink-0 transition-all duration-200">
+                        <svg class="w-3.5 h-3.5 text-navy-950 opacity-0 scale-50 transition-all duration-200" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <span class="text-sm sm:text-base font-medium text-slate-200 transition-colors">Makan sesuatu yang enak</span>
+                </label>
+
+                <label class="reset-checkbox flex items-center gap-4 p-4 rounded-2xl bg-navy-950/55 border border-navy-700/70 hover:border-skysoft/40 cursor-pointer transition-colors">
+                    <input type="checkbox" class="sr-only step-check">
+                    <div class="w-6 h-6 rounded-lg border-2 border-slate-500 flex items-center justify-center shrink-0 transition-all duration-200">
+                        <svg class="w-3.5 h-3.5 text-navy-950 opacity-0 scale-50 transition-all duration-200" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <span class="text-sm sm:text-base font-medium text-slate-200 transition-colors">Ingat satu hal baik yang sudah kamu lakukan hari ini</span>
+                </label>
+            </div>
+
+            <!-- Pesan Apresiasi saat seluruh checklist selesai -->
+            <div id="complete-message" class="hidden message-animate p-5 rounded-2xl bg-gradient-to-r from-skysoft/15 via-navy-800/70 to-goldsoft/15 border border-goldsoft/45 text-center space-y-1">
+                <p class="text-base sm:text-lg font-bold text-goldsoft">
+                    Terima kasih sudah merawat diri sendiri hari ini, Kais. 🌟
+                </p>
+                <p class="text-xs sm:text-sm text-slate-300">
+                    Istirahat yang cukup ya. Aku sayang dan bangga sama kamu, kapan pun kamu siap melangkah lagi.
+                </p>
+            </div>
+        </section>
+
+        <!-- 5. Footer sederhana -->
+        <footer class="text-center text-xs sm:text-sm text-slate-400 pt-2 pb-6">
+            Aku sayang dan bangga sama kamu, Kais. Satu langkah demi satu langkah.
+        </footer>
+
+    </main>
+
+    <script>
+        // ======================================================
+        // 1. Animasi Partikel Bintang / Cahaya Lembut
+        // ======================================================
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const PARTICLE_COUNT = 65;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createParticles() {
+            particles = [];
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                const isGold = Math.random() < 0.22;
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 1.9 + 0.5,
+                    speedY: Math.random() * 0.28 + 0.06,
+                    alpha: Math.random() * 0.55 + 0.2,
+                    twinkleSpeed: Math.random() * 0.012 + 0.004,
+                    rgb: isGold ? '245, 200, 76' : '100, 181, 246'
+                });
+            }
+        }
+
+        function renderParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach((p) => {
+                p.y -= p.speedY;
+                if (p.y < -6) {
+                    p.y = canvas.height + 6;
+                    p.x = Math.random() * canvas.width;
+                }
+
+                p.alpha += p.twinkleSpeed;
+                if (p.alpha > 0.78 || p.alpha < 0.16) {
+                    p.twinkleSpeed *= -1;
+                }
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${p.rgb}, ${p.alpha})`;
+                ctx.fill();
+            });
+
+            requestAnimationFrame(renderParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            createParticles();
+        });
+
+        // ======================================================
+        // 2. Generator Pesan Penyemangat Acak & Efek Konfeti
+        // ======================================================
+        const encouragingMessages = [
+            "Satu tim yang belum menang hari ini bukan berarti kamu kurang hebat, Kais. Pengalaman lomba itu sudah membuat mentalmu jauh lebih kuat.",
+            "Jangan menanggung kekalahan satu tim sendirian di pundakmu, ya Kais. Kamu sudah memainkan peranmu dengan usaha terbaik.",
+            "Berani ikut lomba dan tetap berjuang sampai game selesai itu sudah hal yang luar biasa. Aku bangga sama kamu, Kais.",
+            "Kalah di kompetisi memang terasa tidak enak, tapi itu bukan akhir dari ceritamu—hanya satu bagian kecil dari proses panjang.",
+            "Istirahat dulu sebentar dari layar ya, Kais. Pikiran yang tenang jauh lebih berharga daripada terus menyalahkan diri sendiri.",
+            "Mungkin tim yang benar-benar cocok chemistry-nya denganmu memang belum bertemu. Pelan-pelan saja, Kais, waktunya pasti datang.",
+            "Tidak apa-apa merasa kecewa hari ini, Kais. Rasakan sebentar, lalu biarkan dirimu bernapas lega dan kembali tersenyum.",
+            "Ingat betapa banyak hal yang sudah kamu pelajari selama persiapan lomba. Pengetahuan dan pengalaman itu tidak ikut kalah, Kais.",
+            "Nilai dirimu tidak ditentukan oleh papan skor di satu turnamen. Aku sayang dan bangga sama kamu apa adanya.",
+            "Tarik napas pelan, Kais. Besok adalah hari baru, dan kamu tidak harus langsung sempurna hari ini."
+        ];
+
+        const inspireBtn = document.getElementById('inspire-btn');
+        const quoteDisplay = document.getElementById('quote-display');
+        const quoteCounter = document.getElementById('quote-counter');
+        let previousIndex = -1;
+        let readCount = 0;
+
+        function launchSoftConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 45,
+                    spread: 65,
+                    startVelocity: 28,
+                    gravity: 0.85,
+                    origin: { y: 0.65 },
+                    colors: ['#64b5f6', '#38bdf8', '#f5c84c', '#fbbf24', '#e0f2fe']
+                });
+            }
+        }
+
+        inspireBtn.addEventListener('click', () => {
+            let nextIndex;
+            do {
+                nextIndex = Math.floor(Math.random() * encouragingMessages.length);
+            } while (nextIndex === previousIndex && encouragingMessages.length > 1);
+
+            previousIndex = nextIndex;
+            readCount++;
+
+            quoteDisplay.classList.remove('message-animate');
+            void quoteDisplay.offsetWidth; // Memicu ulang animasi CSS
+            quoteDisplay.textContent = `"${encouragingMessages[nextIndex]}"`;
+            quoteDisplay.classList.add('message-animate');
+
+            quoteCounter.innerHTML = `Pesan dibaca: <strong class="text-goldsoft">${readCount}</strong> kali`;
+
+            launchSoftConfetti();
+        });
+
+        // ======================================================
+        // 3. Checklist Interaktif & Progress Bar
+        // ======================================================
+        const stepCheckboxes = document.querySelectorAll('.step-check');
+        const progressText = document.getElementById('progress-text');
+        const progressBar = document.getElementById('progress-bar');
+        const completeMessage = document.getElementById('complete-message');
+
+        function updateResetProgress() {
+            const total = stepCheckboxes.length;
+            const completed = Array.from(stepCheckboxes).filter(cb => cb.checked).length;
+            const percentage = (completed / total) * 100;
+
+            progressText.textContent = `${completed} / ${total} Selesai`;
+            progressBar.style.width = `${percentage}%`;
+
+            if (completed === total) {
+                completeMessage.classList.remove('hidden');
+                progressText.classList.remove('text-skysoft', 'border-skysoft/30');
+                progressText.classList.add('text-goldsoft', 'border-goldsoft/50', 'bg-goldsoft/10');
+                launchSoftConfetti();
+            } else {
+                completeMessage.classList.add('hidden');
+                progressText.classList.add('text-skysoft', 'border-skysoft/30');
+                progressText.classList.remove('text-goldsoft', 'border-goldsoft/50', 'bg-goldsoft/10');
+            }
+        }
+
+        stepCheckboxes.forEach((checkbox) => {
+            checkbox.addEventListener('change', updateResetProgress);
+        });
+
+        // Jalankan animasi latar belakang setelah halaman selesai dimuat
+        window.onload = function () {
+            resizeCanvas();
+            createParticles();
+            renderParticles();
+        };
+    </script>
+</body>
+</html>
